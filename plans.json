@@ -1,0 +1,30 @@
+{
+  "plans": [
+    {
+      "id": "basic",
+      "name": "Basic Plan",
+      "price": 25000,
+      "description": "Includes standard Frontend Website build and core setup features."
+    },
+    {
+      "id": "advance",
+      "name": "Advanced Plan",
+      "price": 75000,
+      "description": "Includes custom Full-Stack Web Applications, databases, and custom data analysis dashboard integration."
+    },
+    {
+      "id": "premium",
+      "name": "Premium Plan (with Hosting)",
+      "price": 150000,
+      "description": "Includes high-end AI/ML systems, Data Science projects, full database backends, and premium production cloud hosting."
+    }
+  ],
+  "services": [
+    { "id": "frontend", "name": "Frontend Websites", "price": 15000, "hours": 60 },
+    { "id": "fullstack", "name": "Full Stack Websites", "price": 45000, "hours": 120 },
+    { "id": "presentations", "name": "Presentations", "price": 10000, "hours": 30 },
+    { "id": "dashboard", "name": "Data Analysis Dashboard", "price": 35000, "hours": 80 },
+    { "id": "aiml", "name": "AI ML Projects", "price": 65000, "hours": 140 },
+    { "id": "datascience", "name": "Data Science Projects", "price": 55000, "hours": 110 }
+  ]
+}
