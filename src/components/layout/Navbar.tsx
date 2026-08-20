@@ -54,13 +54,15 @@ export const Navbar: React.FC = () => {
       {/* Brand Logo */}
       <Link
         href="/"
-        className="flex items-center gap-2.5 font-display font-extrabold text-[1.4rem]"
+        className="flex items-center gap-3"
       >
-        <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-r from-brand-accent to-brand-secondary text-white font-extrabold text-[1.2rem] shadow-lg shadow-brand-secondary/20">
-          K
-        </span>
-        <span className="text-text-primary">
-          KPR <span className="text-brand-accent">Apex</span>
+        <img
+          src="/logo.jpg"
+          alt="KPR Apex"
+          className="w-10 h-10 object-contain rounded-lg border border-border-primary/30"
+        />
+        <span className="text-text-primary font-display font-bold text-[1.25rem] tracking-tight">
+          KPR Apex
         </span>
       </Link>
 

@@ -8,24 +8,23 @@ export const Footer: React.FC = () => {
         
         {/* Col 1: Logo & Copy */}
         <div className="md:col-span-2">
-          <div className="flex items-center gap-2 text-text-primary font-bold text-[1.1rem] mb-4">
-            <span className="flex items-center justify-center w-6 h-6 rounded-md bg-gradient-to-r from-brand-accent to-brand-secondary text-white font-extrabold text-[0.8rem]">K</span>
+          <div className="flex items-center gap-3 text-text-primary font-bold text-[1.2rem] mb-4">
+            <img src="/logo.jpg" alt="KPR Apex" className="w-8 h-8 object-contain rounded-md" />
             <span>KPR Apex</span>
           </div>
           <p className="mb-2 max-w-sm">
-            Building intelligent digital experiences that transform startups, creators, and modern enterprises.
+            Professional web design and development services built for modern businesses.
           </p>
           <div className="text-[0.75rem]">&copy; {new Date().getFullYear()} KPR Apex. All rights reserved.</div>
         </div>
 
         {/* Col 2: Services sitemap */}
         <div>
-          <h4 className="font-display font-semibold text-text-primary mb-3">Capabilities</h4>
+          <h4 className="font-display font-semibold text-text-primary mb-3">Services</h4>
           <ul className="space-y-2">
-            <li><Link href="/services" className="hover:text-text-primary transition-colors">UI/UX Product Design</Link></li>
-            <li><Link href="/services" className="hover:text-text-primary transition-colors">Full-Stack Web Dev</Link></li>
-            <li><Link href="/services" className="hover:text-text-primary transition-colors">AI & LLM Integration</Link></li>
-            <li><Link href="/services" className="hover:text-text-primary transition-colors">Digital Strategy</Link></li>
+            <li><Link href="/services" className="hover:text-text-primary transition-colors">Website Development</Link></li>
+            <li><Link href="/services" className="hover:text-text-primary transition-colors">Custom Business Websites</Link></li>
+            <li><Link href="/services" className="hover:text-text-primary transition-colors">Website & Digital Presence</Link></li>
           </ul>
         </div>
 

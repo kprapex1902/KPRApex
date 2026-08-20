@@ -20,7 +20,7 @@ export const AIAssistant: React.FC = () => {
     {
       id: '1',
       sender: 'ai',
-      text: "Hello! I am the KPR Apex Intelligent Assistant. 🚀\n\nHow can I help you build your digital product today? Ask me about our services, project timelines, or enter your email for a callback.",
+      text: "Hello! I am the KPR Apex Assistant. 👋\n\nHow can I help you build your website today? Ask me about our web development packages, selected portfolio work, or leave your email for a callback.",
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -90,19 +90,19 @@ export const AIAssistant: React.FC = () => {
     }
 
     if (text.includes('hello') || text.includes('hi') || text.includes('hey')) {
-      return "Hi there! Welcome to KPR Apex. How can we help you today? Ask me about our engineering services, budget estimates, or how we build products.";
+      return "Hi there! Welcome to KPR Apex. How can we help you today? Ask me about our web development services, portfolio work, or how we collaborate.";
     }
 
     if (text.includes('service') || text.includes('do you do') || text.includes('build') || text.includes('capability')) {
-      return "We build premium end-to-end applications! Our capabilities include:\n\n1. 💻 Frontend Websites\n2. 🔌 Full Stack Websites\n3. 📊 Data Analysis Dashboards\n4. 🧠 AI ML Projects\n5. 🔬 Data Science Projects\n6. 📁 Interactive Presentations";
+      return "We design and develop premium, business-focused websites. Our services include:\n\n1. 🌐 Website Development\n2. 💻 Custom Business Websites\n3. 📈 Website & Digital Presence";
     }
 
     if (text.includes('price') || text.includes('cost') || text.includes('budget') || text.includes('how much')) {
-      return "Our projects are custom-scoped based on 3 plans:\n\n• Basic Plan: from ₹25,000\n• Advanced Plan: from ₹75,000\n• Premium Plan (with Hosting): from ₹1,50,000\n\nYou can calculate an estimate and submit your project specs directly by visiting our Contact page!";
+      return "Our web design projects are custom-scoped. Baseline pricing starts at:\n\n• Website Development: from ₹25,000\n• Custom Business Websites: from ₹75,000\n• Website & Digital Presence: from ₹1,50,000\n\nYou can submit your project specs directly by visiting our Contact page!";
     }
 
     if (text.includes('time') || text.includes('duration') || text.includes('how long') || text.includes('schedule')) {
-      return "Standard project delivery timelines are between 1 to 3 months depending on complexity. We support express development (<1 month) with speed premiums. We structure our milestones clearly: Discover, Design, Dev, and Launch.";
+      return "Standard delivery timelines are between 1 to 3 months. We structure our workflow into 5 transparent phases: Understand, Plan, Design, Build, and Launch.";
     }
 
     if (text.includes('contact') || text.includes('call') || text.includes('hire') || text.includes('meet') || text.includes('email') || text.includes('phone')) {
@@ -110,14 +110,14 @@ export const AIAssistant: React.FC = () => {
     }
 
     if (text.includes('portfolio') || text.includes('work') || text.includes('case study') || text.includes('project')) {
-      return "We have shipped products for startups, creators, and businesses, including Apex ERP platforms, AI dashboards, and luxurious e-commerce systems. Check out our dedicated Portfolio page!";
+      return "We design high-converting corporate sites, SaaS mockups, and creative studio templates. Check out our dedicated Portfolio page!";
     }
 
     if (text.includes('who are you') || text.includes('kpr') || text.includes('about') || text.includes('company')) {
-      return "KPR Apex is a high-end digital agency. We blend minimalistic luxury aesthetics with cutting-edge engineering (React, Next.js, data analysis dashboards, AI ML solutions) to build scalable digital headquarters.";
+      return "KPR Apex is a professional web development studio. We design responsive, high-performance websites that help businesses build trust and establish a premium online presence.";
     }
 
-    return "I appreciate that. We'd love to help you build that! Please type your email address here to have a lead engineer call you, or visit our Contact page to calculate a price in Rupees.";
+    return "I appreciate that. We'd love to help you build that! Please type your email address here to have a representative call you, or visit our Contact page to send a project inquiry.";
   };
 
   return (
