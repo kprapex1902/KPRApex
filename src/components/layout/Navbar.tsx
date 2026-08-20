@@ -6,15 +6,14 @@ import { usePathname } from 'next/navigation';
 import { Sun, Moon, Menu, X, LayoutDashboard } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    // Detect initial theme class on load
-    const isLight = document.documentElement.classList.contains('light');
-    setDarkMode(!isLight);
+    const isDark = document.documentElement.classList.contains('dark');
+    setDarkMode(isDark);
 
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -27,11 +26,11 @@ export const Navbar: React.FC = () => {
     const nextVal = !darkMode;
     setDarkMode(nextVal);
     if (nextVal) {
-      document.documentElement.classList.remove('light');
+      document.documentElement.classList.add('dark');
       document.documentElement.style.colorScheme = 'dark';
       localStorage.setItem('theme', 'dark');
     } else {
-      document.documentElement.classList.add('light');
+      document.documentElement.classList.remove('dark');
       document.documentElement.style.colorScheme = 'light';
       localStorage.setItem('theme', 'light');
     }
@@ -47,8 +46,8 @@ export const Navbar: React.FC = () => {
 
   return (
     <nav
-      className={`glass-nav fixed top-0 left-0 right-0 h-[70px] z-50 flex items-center justify-between px-6 border-b border-border-primary transition-all duration-300 ${
-        scrolled ? 'py-2 shadow-lg border-border-strong' : ''
+      className={`glass-nav fixed top-0 left-0 right-0 h-[70px] z-50 flex items-center justify-between px-6 border-b border-border-primary/60 transition-all duration-300 ${
+        scrolled ? 'py-2 shadow-md border-border-strong/50' : ''
       }`}
     >
       {/* Brand Logo */}
@@ -75,10 +74,10 @@ export const Navbar: React.FC = () => {
               <Link
                 key={link.label}
                 href={link.href}
-                className={`text-[0.95rem] font-medium transition-colors duration-200 ${
+                className={`text-[0.95rem] font-semibold transition-colors duration-200 ${
                   isActive
-                    ? 'text-brand-accent font-semibold'
-                    : 'text-text-secondary hover:text-text-primary'
+                    ? 'text-brand-primary'
+                    : 'text-text-secondary hover:text-brand-primary'
                 }`}
               >
                 {link.label}
@@ -104,7 +103,7 @@ export const Navbar: React.FC = () => {
             aria-label="Client Workspace"
             className={`w-[38px] h-[38px] rounded-full border flex items-center justify-center cursor-pointer transition-all duration-200 ${
               pathname === '/dashboard'
-                ? 'bg-gradient-to-r from-brand-accent to-brand-secondary border-transparent text-white shadow-lg shadow-brand-secondary/20'
+                ? 'bg-brand-primary border-transparent text-white shadow-sm'
                 : 'border-border-primary text-text-primary hover:bg-border-primary'
             }`}
           >
@@ -114,7 +113,7 @@ export const Navbar: React.FC = () => {
           {/* Start Project CTA */}
           <Link
             href="/contact"
-            className="px-5 py-2.5 rounded-full text-[0.85rem] font-display font-semibold text-white bg-gradient-to-r from-brand-accent to-brand-secondary shadow-lg shadow-brand-secondary/20 hover:scale-[1.03] transition-all duration-200 text-center"
+            className="px-6 py-2.5 rounded-lg text-[0.85rem] font-display font-bold text-white bg-brand-secondary hover:bg-brand-primary shadow-sm hover:shadow transition-all duration-200 text-center"
           >
             Start Project
           </Link>
@@ -141,7 +140,7 @@ export const Navbar: React.FC = () => {
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`text-[1.4rem] font-display font-semibold ${
-                  isActive ? 'text-brand-accent' : 'text-text-primary'
+                  isActive ? 'text-brand-primary' : 'text-text-primary'
                 }`}
               >
                 {link.label}
@@ -164,7 +163,7 @@ export const Navbar: React.FC = () => {
             <Link
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-3 rounded-lg text-center font-display font-semibold text-white bg-gradient-to-r from-brand-accent to-brand-secondary shadow-lg shadow-brand-secondary/20"
+              className="w-full py-3 rounded-lg text-center font-display font-semibold text-white bg-brand-secondary hover:bg-brand-primary shadow-sm"
             >
               Start Project
             </Link>

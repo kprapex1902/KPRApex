@@ -23,7 +23,26 @@
 }
 
 :root {
-  /* Default Dark Theme (Chapter 6.1 / 6.4) */
+  /* Default Light Theme (Bright, Clean, Spacious) */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  
+  --brand-primary: #2563EB;
+  --brand-secondary: #1E3A8A;
+  --brand-accent: #3B82F6;
+  
+  --border-primary: #E2E8F0;
+  --border-strong: #CBD5E1;
+}
+
+html.dark {
+  /* Dark Theme Option */
   --bg-primary: #050816;
   --bg-secondary: #0B1120;
   --bg-surface: #111827;
@@ -39,25 +58,6 @@
   
   --border-primary: rgba(255, 255, 255, 0.12);
   --border-strong: rgba(255, 255, 255, 0.20);
-}
-
-html.light {
-  /* Light Theme (Chapter 6.4) */
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #F8FAFC;
-  --bg-surface: #FFFFFF;
-  --bg-card: #FFFFFF;
-  
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  
-  --brand-primary: #3B82F6;
-  --brand-secondary: #8B5CF6;
-  --brand-accent: #06B6D4;
-  
-  --border-primary: #E2E8F0;
-  --border-strong: #CBD5E1;
 }
 
 /* Global Reset */
@@ -91,20 +91,20 @@ body {
   background: var(--border-strong);
 }
 
-/* Glassmorphism Styles (Chapter 6.1 / 6.4) */
+/* Panel Styles (Bright, Clean and Spacious) */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: #FFFFFF;
   border: 1px solid var(--border-primary);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-html.light .glass-panel {
-  background: rgba(15, 23, 42, 0.04);
+html.dark .glass-panel {
+  background: rgba(22, 27, 34, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-color: var(--border-primary);
-  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
 
 .glass-panel:hover {
@@ -112,9 +112,13 @@ html.light .glass-panel {
 }
 
 .glass-nav {
-  background: rgba(var(--bg-primary) === "#050816" ? "5, 8, 22" : "255, 255, 255", 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+html.dark .glass-nav {
+  background: rgba(5, 8, 22, 0.85);
 }
 
 /* Glowing Ambient Blobs */

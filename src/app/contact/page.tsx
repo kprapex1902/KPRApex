@@ -72,157 +72,168 @@ export default function Contact() {
     <div className="min-h-screen bg-bg-primary text-text-primary flex flex-col">
       <Navbar />
 
-      <main className="flex-grow pt-[70px] pb-20">
+      <main className="flex-grow pt-[70px] pb-24">
         {/* Header */}
-        <section className="py-16 px-6 text-center max-w-3xl mx-auto">
-          <span className="px-4 py-1.5 rounded-full bg-brand-accent/10 text-brand-accent text-[0.85rem] font-semibold tracking-wider uppercase">Get In Touch</span>
-          <h1 className="text-[2.6rem] sm:text-[3.5rem] font-extrabold mt-4 mb-6 font-display leading-tight">
-            Start Your <span className="bg-gradient-to-r from-brand-accent to-brand-secondary bg-clip-text text-transparent">Website Project</span>
+        <section className="py-20 px-6 text-center max-w-3xl mx-auto">
+          <span className="px-4 py-1.5 rounded-full bg-brand-primary/10 text-brand-primary text-[0.85rem] font-bold tracking-wider uppercase">Get In Touch</span>
+          <h1 className="text-[2.6rem] sm:text-[3.5rem] font-extrabold mt-4 mb-6 font-display leading-tight text-text-primary">
+            Start Your <span className="text-brand-primary">Website Project</span>
           </h1>
           <p className="text-text-secondary text-[1.05rem] leading-relaxed">
-            Tell us about your business goals and requirements. We will review your project details and get back to you with details.
+            Tell us about your business goals and website requirements. We will review your inquiry and get back to you with details.
           </p>
         </section>
 
-        {/* Contact Form Section */}
-        <section className="px-6 mb-20 max-w-[650px] mx-auto w-full">
-          <div className="glass-panel p-8 rounded-3xl border border-border-primary bg-bg-card/45 shadow-2xl">
-            {success ? (
-              <div className="text-center py-10 space-y-4">
-                <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-500">
-                  <CheckCircle2 size={32} />
-                </div>
-                <h3 className="text-[1.4rem] font-bold font-display">Inquiry Received</h3>
-                <p className="text-text-secondary text-[0.95rem] leading-relaxed max-w-md mx-auto">
-                  Thank you. We've received your inquiry and will get back to you after reviewing your requirements.
-                </p>
-                <button
-                  onClick={() => setSuccess(false)}
-                  className="px-6 py-2.5 rounded-full bg-bg-secondary hover:bg-border-primary border border-border-primary font-semibold text-[0.85rem] mt-4 transition-colors cursor-pointer"
-                >
-                  Submit Another Inquiry
-                </button>
+        {/* 2-Column Contact Layout (Spacious & Clean) */}
+        <section className="px-6 max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start w-full">
+          
+          {/* Left Column: Contact Channels Info */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-4">
+              <h2 className="text-[1.8rem] font-bold font-display text-text-primary">Contact Information</h2>
+              <p className="text-text-secondary text-[0.92rem] leading-relaxed">
+                Connect with our team directly. We are available for project scopes, consultations, and brand support.
+              </p>
+            </div>
+
+            {/* Email Channel */}
+            <div className="glass-panel p-6 rounded-2xl flex items-start gap-4 bg-white shadow-sm">
+              <div className="text-brand-primary mt-1"><Mail size={22} /></div>
+              <div>
+                <h3 className="font-display font-bold text-text-primary text-[1.05rem] mb-1.5">Project Inquiries</h3>
+                <a href="mailto:kprapex1902@gmail.com" className="text-text-secondary hover:text-brand-primary transition-colors font-semibold">kprapex1902@gmail.com</a>
+                <div className="text-[0.75rem] text-text-muted mt-2">Expect replies in 24 hours.</div>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[0.82rem] text-text-secondary font-bold uppercase mb-1.5">Full Name *</label>
-                    <input
-                      type="text"
-                      required
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Enter your full name"
-                      className="w-full px-4 py-3 rounded-xl border border-border-primary bg-bg-primary text-text-primary text-[0.92rem] focus:outline-none focus:border-brand-accent"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[0.82rem] text-text-secondary font-bold uppercase mb-1.5">Work Email *</label>
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@company.com"
-                      className="w-full px-4 py-3 rounded-xl border border-border-primary bg-bg-primary text-text-primary text-[0.92rem] focus:outline-none focus:border-brand-accent"
-                    />
-                  </div>
-                </div>
+            </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[0.82rem] text-text-secondary font-bold uppercase mb-1.5">Phone Number *</label>
-                    <input
-                      type="tel"
-                      required
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+91 XXXXX XXXXX"
-                      className="w-full px-4 py-3 rounded-xl border border-border-primary bg-bg-primary text-text-primary text-[0.92rem] focus:outline-none focus:border-brand-accent"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[0.82rem] text-text-secondary font-bold uppercase mb-1.5">Company Name</label>
-                    <input
-                      type="text"
-                      value={company}
-                      onChange={(e) => setCompany(e.target.value)}
-                      placeholder="Your business name"
-                      className="w-full px-4 py-3 rounded-xl border border-border-primary bg-bg-primary text-text-primary text-[0.92rem] focus:outline-none focus:border-brand-accent"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[0.82rem] text-text-secondary font-bold uppercase mb-1.5">What do you need? *</label>
-                  <select
-                    value={serviceType}
-                    onChange={(e) => setServiceType(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-border-primary bg-bg-primary text-text-primary text-[0.92rem] focus:outline-none focus:border-brand-accent cursor-pointer font-medium"
-                  >
-                    <option value="Website Development">Website Development</option>
-                    <option value="Custom Business Websites">Custom Business Websites</option>
-                    <option value="Website & Digital Presence">Website & Digital Presence</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-[0.82rem] text-text-secondary font-bold uppercase mb-1.5">Project Details *</label>
-                  <textarea
-                    required
-                    rows={4}
-                    value={details}
-                    onChange={(e) => setDetails(e.target.value)}
-                    placeholder="Tell us briefly about your website requirements..."
-                    className="w-full px-4 py-3 rounded-xl border border-border-primary bg-bg-primary text-text-primary text-[0.92rem] focus:outline-none focus:border-brand-accent resize-none"
-                  />
-                </div>
-
-                {errorMsg && (
-                  <div className="text-[0.82rem] text-red-500 font-semibold bg-red-500/10 border border-red-500/20 p-3 rounded-xl">
-                    {errorMsg}
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full py-4 rounded-xl font-display font-bold text-white bg-gradient-to-r from-brand-accent to-brand-secondary shadow-lg shadow-brand-secondary/20 hover:scale-[1.01] transition-transform disabled:opacity-60 cursor-pointer"
+            {/* Meeting Schedule Channel */}
+            <div className="glass-panel p-6 rounded-2xl flex items-start gap-4 bg-white shadow-sm">
+              <div className="text-brand-primary mt-1"><Calendar size={22} /></div>
+              <div>
+                <h3 className="font-display font-bold text-text-primary text-[1.05rem] mb-1.5">Technical Consultations</h3>
+                <a
+                  href="https://calendly.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-text-secondary hover:text-brand-primary transition-colors font-semibold flex items-center gap-1"
                 >
-                  {submitting ? 'Sending inquiry...' : 'Send Inquiry'}
-                </button>
-              </form>
-            )}
-          </div>
-        </section>
-
-        {/* Secondary Contact Info Channels */}
-        <section className="px-6 max-w-[800px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Email */}
-          <div className="glass-panel p-6 rounded-2xl flex items-start gap-4 bg-bg-card/20">
-            <div className="text-brand-accent mt-1"><Mail size={22} /></div>
-            <div>
-              <h3 className="font-display font-bold text-text-primary text-[1.05rem] mb-1.5">Project Inquiries</h3>
-              <a href="mailto:kprapex1902@gmail.com" className="text-text-secondary hover:text-brand-accent transition-colors font-medium">kprapex1902@gmail.com</a>
-              <div className="text-[0.75rem] text-text-muted mt-2">Expect replies in 24 hours.</div>
+                  <span>Book 30-min Call</span>
+                </a>
+                <div className="text-[0.75rem] text-text-muted mt-2">Access open engineer schedules.</div>
+              </div>
             </div>
           </div>
 
-          {/* Meeting Request */}
-          <div className="glass-panel p-6 rounded-2xl flex items-start gap-4 bg-bg-card/20">
-            <div className="text-brand-accent mt-1"><Calendar size={22} /></div>
-            <div>
-              <h3 className="font-display font-bold text-text-primary text-[1.05rem] mb-1.5">Technical Consultations</h3>
-              <a
-                href="https://calendly.com"
-                target="_blank"
-                rel="noreferrer"
-                className="text-text-secondary hover:text-brand-accent transition-colors font-medium flex items-center gap-1"
-              >
-                <span>Book 30-min Call</span>
-              </a>
-              <div className="text-[0.75rem] text-text-muted mt-2">Access open engineer schedules.</div>
+          {/* Right Column: Contact Form */}
+          <div className="lg:col-span-7 w-full">
+            <div className="glass-panel p-8 rounded-2xl border border-border-primary bg-white shadow-sm">
+              {success ? (
+                <div className="text-center py-10 space-y-4">
+                  <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-500">
+                    <CheckCircle2 size={32} />
+                  </div>
+                  <h3 className="text-[1.4rem] font-bold font-display text-text-primary">Inquiry Received</h3>
+                  <p className="text-text-secondary text-[0.95rem] leading-relaxed max-w-md mx-auto">
+                    Thank you. We\'ve received your inquiry and will get back to you after reviewing your requirements.
+                  </p>
+                  <button
+                    onClick={() => setSuccess(false)}
+                    className="px-6 py-2.5 rounded-lg bg-bg-secondary hover:bg-border-primary border border-border-primary font-bold text-[0.85rem] text-brand-secondary mt-4 transition-colors cursor-pointer"
+                  >
+                    Submit Another Inquiry
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-[0.82rem] text-text-secondary font-bold uppercase mb-1.5">Full Name *</label>
+                      <input
+                        type="text"
+                        required
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        placeholder="Enter your full name"
+                        className="w-full px-4 py-3 rounded-lg border border-border-primary bg-white text-text-primary text-[0.92rem] focus:outline-none focus:border-brand-primary"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[0.82rem] text-text-secondary font-bold uppercase mb-1.5">Work Email *</label>
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@company.com"
+                        className="w-full px-4 py-3 rounded-lg border border-border-primary bg-white text-text-primary text-[0.92rem] focus:outline-none focus:border-brand-primary"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-[0.82rem] text-text-secondary font-bold uppercase mb-1.5">Phone Number *</label>
+                      <input
+                        type="tel"
+                        required
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="+91 XXXXX XXXXX"
+                        className="w-full px-4 py-3 rounded-lg border border-border-primary bg-white text-text-primary text-[0.92rem] focus:outline-none focus:border-brand-primary"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[0.82rem] text-text-secondary font-bold uppercase mb-1.5">Company Name</label>
+                      <input
+                        type="text"
+                        value={company}
+                        onChange={(e) => setCompany(e.target.value)}
+                        placeholder="Your business name"
+                        className="w-full px-4 py-3 rounded-lg border border-border-primary bg-white text-text-primary text-[0.92rem] focus:outline-none focus:border-brand-primary"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[0.82rem] text-text-secondary font-bold uppercase mb-1.5">What do you need? *</label>
+                    <select
+                      value={serviceType}
+                      onChange={(e) => setServiceType(e.target.value)}
+                      className="w-full px-4 py-3 rounded-lg border border-border-primary bg-white text-text-primary text-[0.92rem] focus:outline-none focus:border-brand-primary cursor-pointer font-medium"
+                    >
+                      <option value="Website Development">Website Development</option>
+                      <option value="Custom Business Websites">Custom Business Websites</option>
+                      <option value="Website & Digital Presence">Website & Digital Presence</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[0.82rem] text-text-secondary font-bold uppercase mb-1.5">Project Details *</label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={details}
+                      onChange={(e) => setDetails(e.target.value)}
+                      placeholder="Tell us briefly about your website requirements..."
+                      className="w-full px-4 py-3 rounded-lg border border-border-primary bg-white text-text-primary text-[0.92rem] focus:outline-none focus:border-brand-primary resize-none"
+                    />
+                  </div>
+
+                  {errorMsg && (
+                    <div className="text-[0.82rem] text-red-500 font-semibold bg-red-500/10 border border-red-500/20 p-3 rounded-lg">
+                      {errorMsg}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="w-full py-3.5 rounded-lg font-display font-bold text-white bg-brand-secondary hover:bg-brand-primary shadow-sm hover:shadow transition-all disabled:opacity-60 cursor-pointer"
+                  >
+                    {submitting ? 'Sending inquiry...' : 'Send Inquiry'}
+                  </button>
+                </form>
+              )}
             </div>
           </div>
         </section>

@@ -10,16 +10,10 @@ import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
-  Award,
-  Rocket,
-  Heart,
   Briefcase,
-  Monitor,
+  Laptop,
   CheckCircle,
-  HelpCircle,
-  TrendingUp,
-  LayoutGrid,
-  Users
+  HelpCircle
 } from 'lucide-react';
 
 import { Navbar } from '@/components/layout/Navbar';
@@ -31,13 +25,13 @@ export default function Home() {
 
   const services = [
     {
-      icon: <Layers size={22} className="text-brand-accent" />,
+      icon: <Layers size={22} className="text-brand-primary" />,
       title: 'Website Development',
       desc: 'Bespoke, professional websites custom-crafted to represent your brand, highlight service values, and capture business leads.',
       deliverables: ['Custom React & Next.js builds', 'Fully responsive mobile optimization', 'SEO metadata layout standards']
     },
     {
-      icon: <Code2 size={22} className="text-brand-secondary" />,
+      icon: <Code2 size={22} className="text-brand-primary" />,
       title: 'Custom Business Websites',
       desc: 'Tailored platforms for operations that require advanced integrations, dynamic database portals, and custom functional logic.',
       deliverables: ['Secure API architecture', 'Dynamic content dashboards', 'B2B/B2C secure checkout portals']
@@ -108,6 +102,7 @@ export default function Home() {
     { step: '04', title: 'Build', desc: 'We develop your responsive site using clean, optimized Next.js code with zero gimmicks.' },
     { step: '05', title: 'Launch', desc: 'We verify performance, run checklist audits, configure domain redirects, and publish the site.' }
   ];
+
   const faqs = [
     {
       q: "What is your onboarding process?",
@@ -129,22 +124,20 @@ export default function Home() {
 
       <main className="flex-grow pt-[70px]">
         
-        {/* HERO SECTION */}
-        <section className="relative min-h-[calc(100vh-70px)] flex items-center justify-center px-6 py-16 overflow-hidden bg-bg-primary">
-          <div className="grid-overlay" />
-          <div className="glow-spot w-[600px] h-[600px] top-[10%] left-[5%] bg-brand-primary/5" />
-          <div className="glow-spot w-[500px] h-[500px] bottom-[10%] right-[5%] bg-brand-accent/5" />
-
-          <div className="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10 relative">
+        {/* HERO SECTION - LIGHT & SPACIOUS */}
+        <section className="relative py-28 md:py-36 px-6 bg-bg-primary border-b border-border-primary/50 overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px] opacity-70 pointer-events-none" />
+          
+          <div className="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
             {/* Hero Copy */}
             <div className="space-y-6 text-left max-w-xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border-primary bg-white/3 text-text-secondary text-[0.8rem] font-semibold uppercase tracking-wider">
-                <Sparkles size={12} className="text-brand-accent" />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border-primary bg-bg-secondary text-brand-primary text-[0.8rem] font-bold uppercase tracking-wider">
+                <Sparkles size={12} className="text-brand-primary" />
                 <span>Web Development Agency</span>
               </div>
 
-              <h1 className="text-[2.6rem] sm:text-[3.5rem] md:text-[4rem] font-extrabold leading-[1.1] tracking-tight font-display text-text-primary">
-                Professional Websites Built for <span className="text-brand-accent">Modern Businesses</span>
+              <h1 className="text-[2.8rem] sm:text-[3.6rem] md:text-[4.2rem] font-extrabold leading-[1.1] tracking-tight font-display text-text-primary">
+                Professional Websites Built for <span className="text-brand-primary">Modern Businesses</span>
               </h1>
 
               <p className="text-[1.05rem] sm:text-[1.15rem] text-text-secondary leading-relaxed">
@@ -154,60 +147,60 @@ export default function Home() {
               <div className="flex gap-4 flex-wrap pt-2">
                 <Link
                   href="/contact"
-                  className="px-8 py-3.5 rounded-full text-[0.95rem] font-display font-bold text-white bg-gradient-to-r from-brand-accent to-brand-secondary shadow-lg shadow-brand-secondary/20 hover:scale-[1.01] transition-transform flex items-center gap-2"
+                  className="px-8 py-3.5 rounded-lg text-[0.95rem] font-display font-bold text-white bg-brand-secondary hover:bg-brand-primary hover:shadow-lg transition-all flex items-center gap-2"
                 >
                   Start a Project <ArrowRight size={16} />
                 </Link>
                 <Link
                   href="#portfolio"
-                  className="px-8 py-3.5 rounded-full text-[0.95rem] font-display font-semibold text-text-primary border border-border-primary hover:bg-border-primary/40 transition-colors"
+                  className="px-8 py-3.5 rounded-lg text-[0.95rem] font-display font-bold text-brand-secondary border border-brand-secondary hover:bg-slate-50 transition-colors"
                 >
                   View Our Work
                 </Link>
               </div>
             </div>
 
-            {/* Hero Visual Mockup */}
+            {/* Hero Visual Mockup - Bright & Clean Browser */}
             <div className="relative">
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-                className="w-full relative rounded-xl border border-border-primary bg-bg-secondary/60 shadow-2xl p-1"
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="w-full relative rounded-xl border border-border-primary bg-white shadow-xl p-1"
               >
                 {/* Mock Browser Header */}
-                <div className="bg-bg-card px-4 py-2.5 border-b border-border-primary/50 flex items-center gap-2 rounded-t-lg">
-                  <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/60" />
-                  <div className="bg-bg-primary/80 text-text-muted text-[0.68rem] px-6 py-0.5 rounded-md mx-auto truncate max-w-xs font-mono select-none">
+                <div className="bg-bg-secondary px-4 py-2.5 border-b border-border-primary flex items-center gap-2 rounded-t-lg">
+                  <div className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+                  <div className="bg-white text-text-muted text-[0.68rem] px-6 py-0.5 rounded-md mx-auto truncate max-w-xs font-mono border border-border-primary select-none">
                     kprapex.com/project-preview
                   </div>
                 </div>
 
                 {/* Mock Page Content */}
-                <div className="bg-bg-primary p-6 rounded-b-lg space-y-4">
-                  <div className="flex justify-between items-center border-b border-border-primary/30 pb-4">
-                    <div className="h-5 w-24 bg-brand-primary/20 rounded-md" />
+                <div className="bg-white p-6 rounded-b-lg space-y-4">
+                  <div className="flex justify-between items-center border-b border-border-primary pb-4">
+                    <div className="h-5 w-24 bg-brand-primary/10 rounded-md" />
                     <div className="flex gap-2">
-                      <div className="h-3 w-10 bg-text-muted/15 rounded" />
-                      <div className="h-3 w-10 bg-text-muted/15 rounded" />
+                      <div className="h-3 w-10 bg-slate-100 rounded" />
+                      <div className="h-3 w-10 bg-slate-100 rounded" />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="h-6 w-3/4 bg-text-primary/10 rounded-md" />
-                    <div className="h-4 w-1/2 bg-text-muted/10 rounded-md" />
+                    <div className="h-6 w-3/4 bg-slate-200 rounded-md" />
+                    <div className="h-4 w-1/2 bg-slate-100 rounded-md" />
                   </div>
 
                   <div className="grid grid-cols-2 gap-4 pt-2">
-                    <div className="h-32 bg-bg-secondary border border-border-primary/50 rounded-xl p-3 flex flex-col justify-between">
-                      <div className="w-8 h-8 rounded bg-brand-accent/15" />
-                      <div className="h-3 w-3/4 bg-text-muted/10 rounded" />
+                    <div className="h-32 bg-bg-secondary border border-border-primary rounded-xl p-3 flex flex-col justify-between">
+                      <div className="w-8 h-8 rounded bg-brand-primary/15" />
+                      <div className="h-3 w-3/4 bg-slate-200 rounded" />
                     </div>
-                    <div className="h-32 bg-bg-secondary border border-border-primary/50 rounded-xl p-3 flex flex-col justify-between">
-                      <div className="w-8 h-8 rounded bg-brand-secondary/15" />
-                      <div className="h-3 w-3/4 bg-text-muted/10 rounded" />
+                    <div className="h-32 bg-bg-secondary border border-border-primary rounded-xl p-3 flex flex-col justify-between">
+                      <div className="w-8 h-8 rounded bg-brand-accent/15" />
+                      <div className="h-3 w-3/4 bg-slate-200 rounded" />
                     </div>
                   </div>
                 </div>
@@ -216,11 +209,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* INTRO / WHAT WE DO */}
-        <section className="py-24 px-6 bg-bg-secondary/40 border-y border-border-primary">
+        {/* INTRO / WHAT WE DO - BRIGHT WITH ACCENT */}
+        <section className="py-28 px-6 bg-bg-secondary border-b border-border-primary">
           <div className="max-w-[800px] mx-auto text-center space-y-6">
-            <span className="px-4 py-1.5 rounded-full bg-brand-primary/10 text-brand-primary text-[0.85rem] font-semibold uppercase tracking-wider">Our Purpose</span>
-            <h2 className="text-[2.2rem] md:text-[2.8rem] font-bold font-display leading-tight text-text-primary">
+            <span className="px-4 py-1.5 rounded-full bg-brand-primary/10 text-brand-primary text-[0.85rem] font-bold uppercase tracking-wider">Our Purpose</span>
+            <h2 className="text-[2.2rem] md:text-[3rem] font-bold font-display leading-tight text-text-primary">
               We turn business ideas into professional digital experiences.
             </h2>
             <p className="text-[1.05rem] text-text-secondary leading-relaxed max-w-2xl mx-auto">
@@ -229,14 +222,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SERVICES SECTION */}
-        <section className="py-24 px-6 max-w-[1100px] mx-auto" id="services">
-          <div className="text-center mb-16">
-            <span className="px-4 py-1.5 rounded-full bg-brand-accent/10 text-brand-accent text-[0.85rem] font-semibold uppercase tracking-wider">Services</span>
-            <h2 className="text-[2.2rem] md:text-[2.6rem] font-bold mt-4 font-display">
+        {/* SERVICES SECTION - CLEAN GRID AND CARDS */}
+        <section className="py-28 px-6 max-w-[1100px] mx-auto" id="services">
+          <div className="text-center mb-20">
+            <span className="px-4 py-1.5 rounded-full bg-brand-primary/10 text-brand-primary text-[0.85rem] font-bold uppercase tracking-wider">Services</span>
+            <h2 className="text-[2.2rem] md:text-[2.8rem] font-bold mt-4 font-display text-text-primary">
               Bespoke Web Solutions
             </h2>
-            <p className="text-text-secondary max-w-xl mx-auto mt-2">
+            <p className="text-text-secondary max-w-xl mx-auto mt-2 text-[0.95rem]">
               Clean website packages built around your specific business goals, optimized for all screens and speed.
             </p>
           </div>
@@ -245,25 +238,25 @@ export default function Home() {
             {services.map((service, idx) => (
               <div
                 key={idx}
-                className="glass-panel p-8 rounded-3xl border border-border-primary bg-bg-card/20 hover:bg-bg-card/45 hover:scale-[1.01] transition-all duration-300 flex flex-col justify-between"
+                className="glass-panel p-8 rounded-2xl border border-border-primary bg-white hover:border-brand-primary hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-brand-primary/10 flex items-center justify-center mb-6">
+                  <div className="w-12 h-12 rounded-xl bg-brand-primary/5 border border-brand-primary/10 flex items-center justify-center mb-6 text-brand-primary">
                     {service.icon}
                   </div>
-                  <h3 className="text-[1.25rem] font-bold mb-3 font-display text-text-primary">
+                  <h3 className="text-[1.3rem] font-bold mb-3 font-display text-text-primary">
                     {service.title}
                   </h3>
                   <p className="text-text-secondary text-[0.9rem] leading-relaxed mb-6">
                     {service.desc}
                   </p>
 
-                  <div className="border-t border-border-primary/50 pt-4 mb-6">
+                  <div className="border-t border-border-primary pt-4 mb-6">
                     <div className="text-[0.78rem] text-text-muted uppercase tracking-wider font-bold mb-2.5">What is included:</div>
                     <ul className="space-y-2">
                       {service.deliverables.map((item, dIdx) => (
                         <li key={dIdx} className="flex items-start gap-2 text-[0.82rem] text-text-secondary">
-                          <CheckCircle2 size={12} className="text-emerald-500 mt-0.5 flex-shrink-0" />
+                          <CheckCircle2 size={12} className="text-brand-primary mt-0.5 flex-shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -273,7 +266,7 @@ export default function Home() {
 
                 <Link
                   href="/contact"
-                  className="w-full py-3 rounded-xl bg-bg-secondary hover:bg-border-primary text-center font-semibold text-[0.85rem] border border-border-primary transition-colors flex items-center justify-center gap-1.5"
+                  className="w-full py-3.5 rounded-lg bg-bg-secondary hover:bg-border-primary text-center font-bold text-[0.85rem] text-brand-secondary border border-border-primary transition-colors flex items-center justify-center gap-1.5"
                 >
                   Inquire Now <ArrowRight size={14} />
                 </Link>
@@ -282,12 +275,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PROBLEM -> SOLUTION SECTION */}
-        <section className="py-24 px-6 bg-bg-secondary/40 border-y border-border-primary">
+        {/* PROBLEM -> SOLUTION SECTION - WHITE CARDS WITH BORDERS */}
+        <section className="py-28 px-6 bg-bg-secondary border-y border-border-primary">
           <div className="max-w-[1000px] mx-auto">
-            <div className="text-center mb-16">
-              <span className="px-4 py-1.5 rounded-full bg-brand-secondary/10 text-brand-secondary text-[0.85rem] font-semibold uppercase tracking-wider">The Standard</span>
-              <h2 className="text-[2.2rem] md:text-[2.6rem] font-bold mt-4 font-display">
+            <div className="text-center mb-20">
+              <span className="px-4 py-1.5 rounded-full bg-brand-primary/10 text-brand-primary text-[0.85rem] font-bold uppercase tracking-wider">The Standard</span>
+              <h2 className="text-[2.2rem] md:text-[2.8rem] font-bold mt-4 font-display text-text-primary">
                 Engineered for Results
               </h2>
             </div>
@@ -298,22 +291,22 @@ export default function Home() {
                 return (
                   <div
                     key={sIdx}
-                    className={`p-8 rounded-3xl border bg-bg-card/20 ${
-                      isProblem ? 'border-red-500/10' : 'border-emerald-500/10'
+                    className={`p-8 rounded-2xl border bg-white shadow-sm ${
+                      isProblem ? 'border-red-200' : 'border-emerald-200'
                     }`}
                   >
-                    <h3 className={`text-[1.2rem] font-bold mb-6 font-display flex items-center gap-2 ${
-                      isProblem ? 'text-red-400' : 'text-emerald-400'
+                    <h3 className={`text-[1.25rem] font-bold mb-6 font-display flex items-center gap-2 ${
+                      isProblem ? 'text-red-600' : 'text-emerald-600'
                     }`}>
-                      <span className="w-2 h-2 rounded-full currentColor" />
+                      <span className={`w-2.5 h-2.5 rounded-full ${isProblem ? 'bg-red-500' : 'bg-emerald-500'}`} />
                       {side.title}
                     </h3>
                     
                     <ul className="space-y-4">
                       {side.points.map((pt, pIdx) => (
                         <li key={pIdx} className="flex items-start gap-3 text-[0.9rem] text-text-secondary leading-relaxed">
-                          <span className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                            isProblem ? 'bg-red-500/50' : 'bg-emerald-500/50'
+                          <span className={`mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0 ${
+                            isProblem ? 'bg-red-400' : 'bg-emerald-400'
                           }`} />
                           <span>{pt}</span>
                         </li>
@@ -326,11 +319,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* VISUAL SHOWCASE / SELECTED WORK */}
-        <section className="py-24 px-6 max-w-[1100px] mx-auto" id="portfolio">
-          <div className="text-center mb-16">
-            <span className="px-4 py-1.5 rounded-full bg-brand-accent/10 text-brand-accent text-[0.85rem] font-semibold uppercase tracking-wider">Portfolio</span>
-            <h2 className="text-[2.2rem] md:text-[2.6rem] font-bold mt-4 font-display">
+        {/* VISUAL SHOWCASE / SELECTED WORK - BRIGHT PORTFOLIO CARDS */}
+        <section className="py-28 px-6 max-w-[1100px] mx-auto" id="portfolio">
+          <div className="text-center mb-20">
+            <span className="px-4 py-1.5 rounded-full bg-brand-primary/10 text-brand-primary text-[0.85rem] font-bold uppercase tracking-wider">Portfolio</span>
+            <h2 className="text-[2.2rem] md:text-[2.8rem] font-bold mt-4 font-display text-text-primary">
               Selected Work
             </h2>
             <p className="text-text-secondary max-w-xl mx-auto mt-2 text-[0.95rem]">
@@ -342,22 +335,22 @@ export default function Home() {
             {portfolioProjects.map((project, idx) => (
               <div
                 key={idx}
-                className="glass-panel rounded-3xl border border-border-primary bg-bg-card/25 overflow-hidden flex flex-col justify-between group hover:border-brand-accent/40 transition-colors"
+                className="glass-panel rounded-2xl border border-border-primary bg-white overflow-hidden flex flex-col justify-between group hover:border-brand-primary hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300"
               >
                 {/* Visual browser frame */}
-                <div className="bg-bg-secondary p-3 border-b border-border-primary/50 flex items-center gap-1.5">
-                  <div className="w-2 h-2 rounded-full bg-border-strong" />
-                  <div className="w-2 h-2 rounded-full bg-border-strong" />
-                  <div className="w-2 h-2 rounded-full bg-border-strong" />
+                <div className="bg-bg-secondary p-3 border-b border-border-primary flex items-center gap-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-slate-300" />
                   <span className="text-[0.62rem] text-text-muted font-mono ml-4 select-none">preview://{project.title.toLowerCase().replace(/ /g, '-')}</span>
                 </div>
                 
                 <div className="p-6 space-y-4 flex-grow">
-                  <div className="inline-block text-[0.7rem] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-brand-primary/10 border border-brand-primary/20 text-brand-accent">
+                  <div className="inline-block text-[0.7rem] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-brand-primary/10 border border-brand-primary/20 text-brand-primary">
                     {project.category}
                   </div>
                   
-                  <h3 className="text-[1.25rem] font-bold font-display text-text-primary group-hover:text-brand-accent transition-colors">
+                  <h3 className="text-[1.3rem] font-bold font-display text-text-primary group-hover:text-brand-primary transition-colors">
                     {project.title}
                   </h3>
                   
@@ -377,7 +370,7 @@ export default function Home() {
                   
                   <Link
                     href="/contact"
-                    className="text-[0.85rem] font-semibold text-brand-accent hover:text-brand-secondary flex items-center gap-1 hover:translate-x-0.5 transition-all"
+                    className="text-[0.85rem] font-bold text-brand-secondary hover:text-brand-primary flex items-center gap-1 hover:translate-x-0.5 transition-all"
                   >
                     Discuss similar project <ArrowRight size={12} />
                   </Link>
@@ -387,19 +380,19 @@ export default function Home() {
           </div>
         </section>
 
-        {/* WHO WE HELP */}
-        <section className="py-24 px-6 bg-bg-secondary/40 border-y border-border-primary">
+        {/* WHO WE HELP - LIGHT GRID */}
+        <section className="py-28 px-6 bg-bg-secondary border-y border-border-primary">
           <div className="max-w-[1100px] mx-auto">
-            <div className="text-center mb-16">
-              <span className="px-4 py-1.5 rounded-full bg-brand-primary/10 text-brand-primary text-[0.85rem] font-semibold uppercase tracking-wider">Clients</span>
-              <h2 className="text-[2.2rem] md:text-[2.6rem] font-bold mt-4 font-display">
+            <div className="text-center mb-20">
+              <span className="px-4 py-1.5 rounded-full bg-brand-primary/10 text-brand-primary text-[0.85rem] font-bold uppercase tracking-wider">Clients</span>
+              <h2 className="text-[2.2rem] md:text-[2.8rem] font-bold mt-4 font-display text-text-primary">
                 Who We Help
               </h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {whoWeHelp.map((item, idx) => (
-                <div key={idx} className="glass-panel p-6 rounded-2xl border border-border-primary bg-bg-card/25 space-y-3">
+                <div key={idx} className="glass-panel p-6 rounded-2xl border border-border-primary bg-white shadow-sm space-y-3">
                   <h3 className="font-display font-bold text-[1.1rem] text-text-primary">{item.title}</h3>
                   <p className="text-[0.85rem] text-text-secondary leading-relaxed">{item.desc}</p>
                 </div>
@@ -408,11 +401,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* HOW WE WORK (PROCESS) */}
-        <section className="py-24 px-6 max-w-[900px] mx-auto">
-          <div className="text-center mb-16">
-            <span className="px-4 py-1.5 rounded-full bg-brand-secondary/10 text-brand-secondary text-[0.85rem] font-semibold uppercase tracking-wider">Workflow</span>
-            <h2 className="text-[2.2rem] md:text-[2.6rem] font-bold mt-4 font-display">
+        {/* HOW WE WORK - JOURNEY PROGRESSION */}
+        <section className="py-28 px-6 max-w-[900px] mx-auto">
+          <div className="text-center mb-20">
+            <span className="px-4 py-1.5 rounded-full bg-brand-primary/10 text-brand-primary text-[0.85rem] font-bold uppercase tracking-wider">Workflow</span>
+            <h2 className="text-[2.2rem] md:text-[2.8rem] font-bold mt-4 font-display text-text-primary">
               How We Work
             </h2>
             <p className="text-text-secondary max-w-xl mx-auto mt-2 text-[0.95rem]">
@@ -420,12 +413,12 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="relative pl-8 border-l border-brand-accent/30 space-y-12">
+          <div className="relative pl-8 border-l border-brand-primary/20 space-y-12">
             {processSteps.map((item, idx) => (
               <div key={idx} className="relative">
-                <div className="absolute left-[-40px] top-1.5 w-6 h-6 rounded-full bg-bg-secondary border-2 border-brand-accent flex items-center justify-center text-[0.7rem] font-bold text-brand-accent shadow-[0_0_10px_rgba(6,182,212,0.2)] z-10" />
+                <div className="absolute left-[-40px] top-1.5 w-6 h-6 rounded-full bg-white border-2 border-brand-primary flex items-center justify-center text-[0.7rem] font-bold text-brand-primary shadow-sm z-10" />
                 <div className="flex gap-6">
-                  <span className="text-[1.6rem] font-extrabold font-display text-brand-secondary leading-none">{item.step}</span>
+                  <span className="text-[1.6rem] font-extrabold font-display text-brand-primary leading-none">{item.step}</span>
                   <div>
                     <h3 className="text-[1.15rem] font-bold mb-1.5 font-display text-text-primary">{item.title}</h3>
                     <p className="text-text-secondary text-[0.88rem] leading-relaxed">{item.desc}</p>
@@ -436,12 +429,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* WHY KPR APEX */}
-        <section className="py-24 px-6 bg-bg-secondary/40 border-y border-border-primary">
+        {/* WHY KPR APEX - VALUE CARDS */}
+        <section className="py-28 px-6 bg-bg-secondary border-y border-border-primary">
           <div className="max-w-[850px] mx-auto">
-            <div className="text-center mb-16">
-              <span className="px-4 py-1.5 rounded-full bg-brand-primary/10 text-brand-primary text-[0.85rem] font-semibold uppercase tracking-wider">About Us</span>
-              <h2 className="text-[2.2rem] md:text-[2.6rem] font-bold mt-4 font-display">
+            <div className="text-center mb-20">
+              <span className="px-4 py-1.5 rounded-full bg-brand-primary/10 text-brand-primary text-[0.85rem] font-bold uppercase tracking-wider">About Us</span>
+              <h2 className="text-[2.2rem] md:text-[2.8rem] font-bold mt-4 font-display text-text-primary">
                 Why KPR Apex
               </h2>
             </div>
@@ -453,9 +446,9 @@ export default function Home() {
                 { title: 'Direct, Clear Communication', desc: 'We communicate in simple business terms. No confusing technical jargon. We provide routine scoping updates and launch timelines.' },
                 { title: 'Attention to Detail', desc: 'From mobile spacing to loading behavior and alt texts, we audit every component to ensure premium design standards.' }
               ].map((reason, idx) => (
-                <div key={idx} className="glass-panel p-6 rounded-2xl border border-border-primary bg-bg-card/25 space-y-2">
+                <div key={idx} className="glass-panel p-6 rounded-2xl border border-border-primary bg-white shadow-sm space-y-2">
                   <h3 className="font-display font-bold text-[1.1rem] text-text-primary flex items-center gap-2">
-                    <CheckCircle size={16} className="text-brand-accent" />
+                    <CheckCircle size={16} className="text-brand-primary" />
                     {reason.title}
                   </h3>
                   <p className="text-[0.88rem] text-text-secondary leading-relaxed">{reason.desc}</p>
@@ -466,28 +459,28 @@ export default function Home() {
         </section>
 
         {/* FAQ ACCORDION SECTION */}
-        <section className="py-24 px-6 max-w-[700px] mx-auto">
-          <h2 className="text-[2.2rem] font-bold mb-10 text-center font-display">Frequently Asked Questions</h2>
+        <section className="py-28 px-6 max-w-[700px] mx-auto">
+          <h2 className="text-[2.2rem] font-bold mb-10 text-center font-display text-text-primary">Frequently Asked Questions</h2>
           <div className="space-y-4">
             {faqs.map((faq, index) => {
               const isOpen = activeFaq === index;
               return (
                 <div
                   key={index}
-                  className="glass-panel rounded-xl overflow-hidden border border-border-primary bg-bg-card/30 transition-all duration-350"
+                  className="glass-panel rounded-xl overflow-hidden border border-border-primary bg-white transition-all duration-300"
                 >
                   <button
                     onClick={() => setActiveFaq(isOpen ? null : index)}
-                    className="w-full p-5 text-left flex justify-between items-center cursor-pointer font-semibold text-text-primary text-[0.95rem] hover:bg-white/2"
+                    className="w-full p-5 text-left flex justify-between items-center cursor-pointer font-bold text-text-primary text-[0.95rem] hover:bg-slate-50"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
                       size={18}
-                      className={`text-text-muted transition-transform duration-300 ${isOpen ? 'rotate-180 text-brand-accent' : ''}`}
+                      className={`text-text-muted transition-transform duration-300 ${isOpen ? 'rotate-180 text-brand-primary' : ''}`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-1 text-[0.88rem] text-text-secondary leading-relaxed border-t border-border-primary/50 bg-bg-secondary/40">
+                    <div className="px-5 pb-5 pt-1 text-[0.88rem] text-text-secondary leading-relaxed border-t border-border-primary/50 bg-bg-secondary">
                       {faq.a}
                     </div>
                   )}
@@ -497,21 +490,20 @@ export default function Home() {
           </div>
         </section>
 
-        {/* FINAL CTA */}
-        <section className="py-24 px-6 text-center bg-bg-primary relative overflow-hidden">
-          <div className="glow-spot w-[300px] h-[300px] bg-brand-accent/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 blur-[80px]" />
-          <div className="max-w-2xl mx-auto relative z-10 border border-border-primary/40 bg-bg-card/15 p-12 rounded-3xl backdrop-blur-md shadow-2xl">
-            <h2 className="text-[2.2rem] md:text-[2.6rem] font-bold mb-4 font-display">
+        {/* FINAL CTA - ELEGANT DEEP NAVY CONTAINER */}
+        <section className="py-28 px-6 text-center bg-bg-primary relative overflow-hidden">
+          <div className="max-w-2xl mx-auto relative z-10 border border-border-primary bg-bg-secondary p-12 rounded-3xl shadow-lg">
+            <h2 className="text-[2.2rem] md:text-[2.8rem] font-bold mb-4 font-display text-text-primary">
               Ready to build a better online presence?
             </h2>
             <p className="text-text-secondary mb-8 max-w-md mx-auto text-[0.95rem]">
               Connect with KPR Apex today. Let us help you design and develop a professional, business-focused website.
             </p>
             <div className="flex justify-center gap-4 flex-wrap">
-              <Link href="/contact" className="px-8 py-3.5 rounded-full font-display font-bold text-white bg-gradient-to-r from-brand-accent to-brand-secondary shadow-lg shadow-brand-secondary/30 hover:scale-[1.01] transition-transform">
+              <Link href="/contact" className="px-8 py-3.5 rounded-lg font-display font-bold text-white bg-brand-secondary hover:bg-brand-primary hover:shadow transition-all">
                 Start Your Project
               </Link>
-              <Link href="/contact" className="px-8 py-3.5 rounded-full font-display font-semibold text-text-primary border border-border-primary hover:bg-border-primary/40 transition-colors">
+              <Link href="/contact" className="px-8 py-3.5 rounded-lg font-display font-bold text-brand-secondary border border-brand-secondary hover:bg-slate-50 transition-colors">
                 Contact KPR Apex
               </Link>
             </div>
